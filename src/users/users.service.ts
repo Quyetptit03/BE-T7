@@ -3,6 +3,7 @@ import { CreateUserInputDto } from "./dto/create-account.dto";
 import { InjectRepository } from "@nestjs/typeorm";
 import { EUserRole, User } from "./entities/user.entity";
 import { Repository } from "typeorm";
+import { hashPassword } from "src/utils/hash-password";
 
 @Injectable()
 export class UsersService {
@@ -33,10 +34,12 @@ export class UsersService {
                 }
             }
 
+            const hashedPassword = await hashPassword(password);
+
             const users = this.users.create({
                 email: email,
                 name: name,
-                password: password,
+                password: hashedPassword,
                 role: EUserRole.USER,
             });
 
